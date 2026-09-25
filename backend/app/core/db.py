@@ -11,8 +11,6 @@ async def init_models():
     async with engine.begin() as conn:
         await conn.run_sync(SQLModel.metadata.create_all)
 
-init_models().__await__()
-
 # Create a Session
 async_session_factory = sessionmaker(
     engine,

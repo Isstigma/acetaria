@@ -204,22 +204,22 @@ async def submit_run(
   session.add_all(run_costs)
   await session.commit()
   
-  try:
-      # print(request)
-      with aiohttp.MultipartWriter('form-data') as mp:
-          request_content = json.dumps({"embeds": [json.loads(request.embed_discord)], "content": str(run.id)})
-          print(request_content)
-          part = mp.append(request_content)
-          part.set_content_disposition('form-data', name='payload_json')
+  # try:
+  #     # print(request)
+  #     with aiohttp.MultipartWriter('form-data') as mp:
+  #         request_content = json.dumps({"embeds": [json.loads(request.embed_discord)], "content": str(run.id)})
+  #         print(request_content)
+  #         part = mp.append(request_content)
+  #         part.set_content_disposition('form-data', name='payload_json')
           
-          async with aiohttp.ClientSession() as session:
-              async with session.post(WEBHOOK_URL, data=mp) as resp:
-                  if resp.ok:
-                      pass
-                  else:
-                      print(await resp.json())
-  except Exception as e:
-      print(f"Error in /submit: {e}")
+  #         async with aiohttp.ClientSession() as session:
+  #             async with session.post(WEBHOOK_URL, data=mp) as resp:
+  #                 if resp.ok:
+  #                     pass
+  #                 else:
+  #                     print(await resp.json())
+  # except Exception as e:
+  #     print(f"Error in /submit: {e}")
 
   return {"run_id": run.id}
 

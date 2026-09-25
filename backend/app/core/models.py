@@ -58,7 +58,7 @@ class Unit(SQLModel, table=True): #a single element of a team.
 
   lc_superimposition: int | None = Field(default=None, nullable=True)
 
-  is_main: bool | None = Field(default=False, nullable=False, primary_key=True, sa_column_kwargs={"server_default": text("false")}) #whether this unit is the main dps of the team, used for filtering and sorting in some gamemodes. In future may be extended with a role enum if needed
+  is_main: bool | None = Field(default=False, nullable=False, sa_column_kwargs={"server_default": text("false")}) #whether this unit is the main dps of the team, used for filtering and sorting in some gamemodes. In future may be extended with a role enum if needed
 
   teams: list["Team"] = Relationship(back_populates="units", link_model=TeamUnitLink)
 

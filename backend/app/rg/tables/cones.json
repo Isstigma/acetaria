@@ -1,0 +1,1046 @@
+[
+ {
+  "name": "A Grounded Ascent",
+  "nameRu": "Приземлённый полёт",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "A Star That Lights the Night",
+  "nameRu": "Когда звезда озаряет ночное небо",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "A Thankless Coronation",
+  "nameRu": "Коронация без воздаяния",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "Along the Passing Shore",
+  "nameRu": "Вдоль уходящего берега",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "An Instant Before A Gaze",
+  "nameRu": "Остановись, мгновенье",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "Baptism of Pure Thought",
+  "nameRu": "Крещение чистой мысли",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "Before Dawn",
+  "nameRu": "До рассвета",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "Brighter Than the Sun",
+  "nameRu": "Ярче солнца",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "But the Battle Isn't Over",
+  "nameRu": "Битва не окончена",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "Colors for Tomorrow",
+  "nameRu": "Цвета для завтрашнего дня",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "Cruising in the Stellar Sea",
+  "nameRu": "Круиз по галактике",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "Dance at Sunset",
+  "nameRu": "Танец на закате",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "Dazzled by a Flowery World",
+  "nameRu": "Зачарованные царством огоньков",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "Earthly Escapade",
+  "nameRu": "Мирские шалости",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "Echoes of the Coffin",
+  "nameRu": "Эхо из гроба",
+  "path": "Abundance",
+  "rarity": 5
+ },
+ {
+  "name": "Elation Brimming With Blessings",
+  "nameRu": "Переполненная благословением Радость",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "Epoch Etched in Golden Blood",
+  "nameRu": "Эпоха золотой крови",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "Eternal Calculus",
+  "nameRu": "Беспрерывные вычисления",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "Flame of Blood, Blaze My Path",
+  "nameRu": "Огонь крови, воспламени мой путь",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "Flickering Stars",
+  "nameRu": "Мерцающие звёзды",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "Flowing Nightglow",
+  "nameRu": "Мимолётные ночные огни",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "I Am As You Behold",
+  "nameRu": "Я - всё, что пред взором",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "I Shall Be My Own Sword",
+  "nameRu": "Отныне я сама буду мечом",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "I Venture Forth to Hunt",
+  "nameRu": "Я отправляюсь на охоту",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "If Time Were a Flower",
+  "nameRu": "Если бы время было цветком",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "In the Name of the World",
+  "nameRu": "Во имя мира",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "In the Night",
+  "nameRu": "В ночи",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "Incessant Rain",
+  "nameRu": "Непрекращающийся дождь",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Inherently Unjust Destiny",
+  "nameRu": "Несправедливая судьба",
+  "path": "Preservation",
+  "rarity": 5
+ },
+ {
+  "name": "Into the Unreachable Veil",
+  "nameRu": "Навстречу неоспоримому",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "Lies Dance on the Breeze",
+  "nameRu": "Летящая по ветру ложь",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Life Should Be Cast to Flames",
+  "nameRu": "Брошенная в пламя жизнь",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "Long May Rainbows Adorn the Sky",
+  "nameRu": "Пусть радуга сияет вечно",
+  "path": "Remembrance",
+  "rarity": 5
+ },
+ {
+  "name": "Long Road Leads Home",
+  "nameRu": "Дом в конце долгого пути",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Make Farewells More Beautiful",
+  "nameRu": "Пусть прощание будет прекрасным",
+  "path": "Remembrance",
+  "rarity": 5
+ },
+ {
+  "name": "Memory's Curtain Never Falls",
+  "nameRu": "Не падёт занавес памяти",
+  "path": "Remembrance",
+  "rarity": 5
+ },
+ {
+  "name": "Moment of Victory",
+  "nameRu": "Момент победы",
+  "path": "Preservation",
+  "rarity": 5
+ },
+ {
+  "name": "Never Forget Her Flame",
+  "nameRu": "Не забывай её пламя",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Night of Fright",
+  "nameRu": "Ночь страха",
+  "path": "Abundance",
+  "rarity": 5
+ },
+ {
+  "name": "Night on the Milky Way",
+  "nameRu": "Ночь на Млечном Пути",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "Ninjutsu Inscription: Dazzling Evilbreaker",
+  "nameRu": "Свиток ниндзя: Очищение хаосом",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "No Shifts on Rainy Days",
+  "nameRu": "Никаких смен в дождь",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "On the Fall of an Aeon",
+  "nameRu": "О падении Эона",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "Past Self in Mirror",
+  "nameRu": "Отражение прошлой меня",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "Patience Is All You Need",
+  "nameRu": "Просто надо подождать",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Reforged in Hellfire",
+  "nameRu": "Перерождённый в пламени",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Reforged Remembrance",
+  "nameRu": "Изменённые воспоминания",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Rise and Sing",
+  "nameRu": "Встань и пой",
+  "path": "Remembrance",
+  "rarity": 5
+ },
+ {
+  "name": "Sailing Towards a Second Life",
+  "nameRu": "Отплытие ко второй жизни",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "Scent Alone Stays True",
+  "nameRu": "Останется лишь аромат",
+  "path": "Abundance",
+  "rarity": 5
+ },
+ {
+  "name": "She Already Shut Her Eyes",
+  "nameRu": "Она закрыла глаза",
+  "path": "Preservation",
+  "rarity": 5
+ },
+ {
+  "name": "Shine Bright Like Her",
+  "nameRu": "Сияй как она",
+  "path": "Harmony",
+  "rarity": 5
+ },
+ {
+  "name": "Sleep Like the Dead",
+  "nameRu": "Мертвецкий сон",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "Solitary Healing",
+  "nameRu": "Одинокое исцеление",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Something Irreplaceable",
+  "nameRu": "Что-то незаменимое",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "Summer Rides the Surf",
+  "nameRu": "Лето в волнах",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "Texture of Memories",
+  "nameRu": "Материя памяти",
+  "path": "Preservation",
+  "rarity": 5
+ },
+ {
+  "name": "The Finale of a Lie",
+  "nameRu": "Эпилог лжи",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "The Hell Where Ideals Burn",
+  "nameRu": "Ад горящих идеалов",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "The Unreachable Side",
+  "nameRu": "Недоступная сторона",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "This Love, Forever",
+  "nameRu": "Как этот миг вечна любовь",
+  "path": "Remembrance",
+  "rarity": 5
+ },
+ {
+  "name": "Those Many Springs",
+  "nameRu": "Бесчисленные весенние дни",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Though Worlds Apart",
+  "nameRu": "Пусть простор бескраен",
+  "path": "Preservation",
+  "rarity": 5
+ },
+ {
+  "name": "Thus Burns the Dawn",
+  "nameRu": "Так сгорает рассвет",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "Time Waits for No One",
+  "nameRu": "Время никого не ждёт",
+  "path": "Abundance",
+  "rarity": 5
+ },
+ {
+  "name": "Time Woven Into Gold",
+  "nameRu": "Вплетённое в золото время",
+  "path": "Remembrance",
+  "rarity": 5
+ },
+ {
+  "name": "To Evernight's Stars",
+  "nameRu": "Звёздному свету во тьме",
+  "path": "Remembrance",
+  "rarity": 5
+ },
+ {
+  "name": "Until the Flowers Bloom Again",
+  "nameRu": "Пока не распустятся цветы",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "Upon the First Echo of \"Aha\"",
+  "nameRu": "Когда раздаётся первое «аха»",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "Welcome to the Cosmic City",
+  "nameRu": "Добро пожаловать в космический город",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "When She Decided to See",
+  "nameRu": "Когда она решилась увидеть",
+  "path": "Elation",
+  "rarity": 5
+ },
+ {
+  "name": "Whereabouts Should Dreams Rest",
+  "nameRu": "Куда возвращаются сны",
+  "path": "Destruction",
+  "rarity": 5
+ },
+ {
+  "name": "Why Does the Ocean Sing",
+  "nameRu": "Почему поёт океан",
+  "path": "Nihility",
+  "rarity": 5
+ },
+ {
+  "name": "Worrisome, Blissful",
+  "nameRu": "Тревога и блаженство",
+  "path": "Hunt",
+  "rarity": 5
+ },
+ {
+  "name": "Yet Hope Is Priceless",
+  "nameRu": "Но надежда бесценна",
+  "path": "Erudition",
+  "rarity": 5
+ },
+ {
+  "name": "A Dream Scented in Wheat",
+  "nameRu": "Пшеничные мечты",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "A Little Getaway",
+  "nameRu": "Короткий отпуск",
+  "path": "Elation",
+  "rarity": 4
+ },
+ {
+  "name": "A Secret Vow",
+  "nameRu": "Тайная клятва",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "A Trail of Bygone Blood",
+  "nameRu": "Кровь прошлого",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "After the Charmony Fall",
+  "nameRu": "После затишья Гармонии",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "Before the Tutorial Mission Starts",
+  "nameRu": "Перед началом тренировочной миссии",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "Boundless Choreo",
+  "nameRu": "Безграничный танец",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "Carve the Moon, Weave the Clouds",
+  "nameRu": "Вырезать луну и кроить облака",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Concert for Two",
+  "nameRu": "Концерт для двоих",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "Dance! Dance! Dance!",
+  "nameRu": "Танцуй! Танцуй! Танцуй!",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Day One of My New Life",
+  "nameRu": "Первый день моей новой жизни",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "Destiny's Threads Forewoven",
+  "nameRu": "Плетение нитей судьбы",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "Dream's Montage",
+  "nameRu": "Монтаж грёз",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Dreamville Adventure",
+  "nameRu": "Приключения Грёзавиля",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Eyes of the Prey",
+  "nameRu": "Взгляд жертвы",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "Fermata",
+  "nameRu": "Фермата",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "Final Victor",
+  "nameRu": "Единственный победитель",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "Flames Afar",
+  "nameRu": "Вдали от огня",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "Fly Into a Pink Tomorrow",
+  "nameRu": "Полёт к розовому завтра",
+  "path": "Remembrance",
+  "rarity": 4
+ },
+ {
+  "name": "For Tomorrow's Journey",
+  "nameRu": "За завтрашнее путешествие",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Geniuses' Greetings",
+  "nameRu": "Привет от гениев",
+  "path": "Remembrance",
+  "rarity": 4
+ },
+ {
+  "name": "Geniuses' Repose",
+  "nameRu": "Отдых гениев",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "Good Night and Sleep Well",
+  "nameRu": "Спокойной ночи и мирного сна",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "Hey, Over Here",
+  "nameRu": "Эй, я здесь",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Holiday Thermae Escapade",
+  "nameRu": "Приключения в купальне",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "In Pursuit of the Wind",
+  "nameRu": "Гоняясь за ветром",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Indelible Promise",
+  "nameRu": "Хранящееся в сердце обещание",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "It's Showtime",
+  "nameRu": "Шоу начинается",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "Journey, Forever Peaceful",
+  "nameRu": "Пусть твой путь всегда будет мирным",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "Landau's Choice",
+  "nameRu": "Выбор Ландау",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "Make the World Clamor",
+  "nameRu": "Пусть мир не стихает",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "Memories of the Past",
+  "nameRu": "Воспоминания о прошлом",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Mushy Shroomy's Adventures",
+  "nameRu": "Приключения грибочков",
+  "path": "Elation",
+  "rarity": 4
+ },
+ {
+  "name": "Ninja Record: Sound Hunt",
+  "nameRu": "Запись ниндзя: Музыкальная охота",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "Nowhere to Run",
+  "nameRu": "Бежать некуда",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "Only Silence Remains",
+  "nameRu": "Остаётся лишь тишина",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "Past and Future",
+  "nameRu": "Прошлое и будущее",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Perfect Timing",
+  "nameRu": "Идеальное время",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Planetary Rendezvous",
+  "nameRu": "Свидание со звёздами",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Poised to Bloom",
+  "nameRu": "Расцвет юности",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "Post-Op Conversation",
+  "nameRu": "Беседа после операции",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Quid Pro Quo",
+  "nameRu": "Равноценный обмен",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Race to the Horizon",
+  "nameRu": "Гонка к горизонту",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "Resolution Shines As Pearls of Sweat",
+  "nameRu": "Решимость блестит подобно жемчужинам пота",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "Return to Darkness",
+  "nameRu": "Назад во тьму",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "River Flows in Spring",
+  "nameRu": "Весенние потоки рек",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "See You at the End",
+  "nameRu": "Встреча в конце пути",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "See You at the World's End!",
+  "nameRu": "Встретимся на краю света!",
+  "path": "Elation",
+  "rarity": 4
+ },
+ {
+  "name": "Shadowed by Night",
+  "nameRu": "Скрытый в ночной тени",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "Shared Feeling",
+  "nameRu": "Общие чувства",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Subscribe for More!",
+  "nameRu": "Больше подписок!",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "Sweat Now, Cry Less",
+  "nameRu": "Больше пота, меньше слёз",
+  "path": "Remembrance",
+  "rarity": 4
+ },
+ {
+  "name": "Swordplay",
+  "nameRu": "Фехтование",
+  "path": "Hunt",
+  "rarity": 4
+ },
+ {
+  "name": "The Birth of the Self",
+  "nameRu": "Зарождение себя",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "The Day The Cosmos Fell",
+  "nameRu": "День падения вселенной",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "The Flower Remembers",
+  "nameRu": "Цветы не забывают",
+  "path": "Remembrance",
+  "rarity": 4
+ },
+ {
+  "name": "The Forever Victual",
+  "nameRu": "Вечный ресторан лабиринта",
+  "path": "Harmony",
+  "rarity": 4
+ },
+ {
+  "name": "The Great Cosmic Enterprise",
+  "nameRu": "Бизнес космических масштабов",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "The Moles Welcome You",
+  "nameRu": "Кроты приветствуют тебя",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "The Seriousness of Breakfast",
+  "nameRu": "Важность завтрака",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "The Story's Next Page",
+  "nameRu": "Следующая страница истории",
+  "path": "Remembrance",
+  "rarity": 4
+ },
+ {
+  "name": "This Is Me!",
+  "nameRu": "Это я!",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "Today Is Another Peaceful Day",
+  "nameRu": "Сегодня тоже мирный день",
+  "path": "Erudition",
+  "rarity": 4
+ },
+ {
+  "name": "Today's Good Luck",
+  "nameRu": "Благоприятный день",
+  "path": "Elation",
+  "rarity": 4
+ },
+ {
+  "name": "Tomorrow, Together",
+  "nameRu": "Будущее вместе",
+  "path": "Elation",
+  "rarity": 4
+ },
+ {
+  "name": "Trend of the Universal Market",
+  "nameRu": "Тренд галактического рынка",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "Under the Blue Sky",
+  "nameRu": "Под голубым небом",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "Unto Tomorrow's Morrow",
+  "nameRu": "Пока не наступит послезавтра",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Victory In a Blink",
+  "nameRu": "Скорая победа",
+  "path": "Remembrance",
+  "rarity": 4
+ },
+ {
+  "name": "Warmth Shortens Cold Nights",
+  "nameRu": "Холодные ночи короче, когда ты рядом",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "We Are Wildfire",
+  "nameRu": "Мы - Дикий Огонь",
+  "path": "Preservation",
+  "rarity": 4
+ },
+ {
+  "name": "We Will Meet Again",
+  "nameRu": "Мы ещё встретимся",
+  "path": "Nihility",
+  "rarity": 4
+ },
+ {
+  "name": "What Is Real?",
+  "nameRu": "Что есть реальность?",
+  "path": "Abundance",
+  "rarity": 4
+ },
+ {
+  "name": "Woof! Walk Time!",
+  "nameRu": "Гав! Время прогулок!",
+  "path": "Destruction",
+  "rarity": 4
+ },
+ {
+  "name": "Adversarial",
+  "nameRu": "Противостояние",
+  "path": "Hunt",
+  "rarity": 3
+ },
+ {
+  "name": "Amber",
+  "nameRu": "Янтарь",
+  "path": "Preservation",
+  "rarity": 3
+ },
+ {
+  "name": "Arrows",
+  "nameRu": "Стрелы",
+  "path": "Hunt",
+  "rarity": 3
+ },
+ {
+  "name": "Chorus",
+  "nameRu": "Хор",
+  "path": "Harmony",
+  "rarity": 3
+ },
+ {
+  "name": "Collapsing Sky",
+  "nameRu": "Падение небес",
+  "path": "Destruction",
+  "rarity": 3
+ },
+ {
+  "name": "Cornucopia",
+  "nameRu": "Рог изобилия",
+  "path": "Abundance",
+  "rarity": 3
+ },
+ {
+  "name": "Darting Arrow",
+  "nameRu": "Выпущенная стрела",
+  "path": "Hunt",
+  "rarity": 3
+ },
+ {
+  "name": "Data Bank",
+  "nameRu": "База данных",
+  "path": "Erudition",
+  "rarity": 3
+ },
+ {
+  "name": "Defense",
+  "nameRu": "Оборона",
+  "path": "Preservation",
+  "rarity": 3
+ },
+ {
+  "name": "Fine Fruit",
+  "nameRu": "Спелый плод",
+  "path": "Abundance",
+  "rarity": 3
+ },
+ {
+  "name": "Hidden Shadow",
+  "nameRu": "Скрытая тень",
+  "path": "Nihility",
+  "rarity": 3
+ },
+ {
+  "name": "Lingering Tear",
+  "nameRu": "Безудержные слёзы",
+  "path": "Elation",
+  "rarity": 3
+ },
+ {
+  "name": "Loop",
+  "nameRu": "Петля",
+  "path": "Nihility",
+  "rarity": 3
+ },
+ {
+  "name": "Mediation",
+  "nameRu": "Созвучие",
+  "path": "Harmony",
+  "rarity": 3
+ },
+ {
+  "name": "Meshing Cogs",
+  "nameRu": "Сцепленные шестерни",
+  "path": "Harmony",
+  "rarity": 3
+ },
+ {
+  "name": "Multiplication",
+  "nameRu": "Размножение",
+  "path": "Abundance",
+  "rarity": 3
+ },
+ {
+  "name": "Mutual Demise",
+  "nameRu": "Совместная гибель",
+  "path": "Destruction",
+  "rarity": 3
+ },
+ {
+  "name": "Passkey",
+  "nameRu": "Ключ от всех дверей",
+  "path": "Erudition",
+  "rarity": 3
+ },
+ {
+  "name": "Pioneering",
+  "nameRu": "Новые горизонты",
+  "path": "Preservation",
+  "rarity": 3
+ },
+ {
+  "name": "Reminiscence",
+  "nameRu": "Образ прошлого",
+  "path": "Remembrance",
+  "rarity": 3
+ },
+ {
+  "name": "Sagacity",
+  "nameRu": "Проницательность",
+  "path": "Erudition",
+  "rarity": 3
+ },
+ {
+  "name": "Shadowburn",
+  "nameRu": "Выжженные тени",
+  "path": "Remembrance",
+  "rarity": 3
+ },
+ {
+  "name": "Shattered Home",
+  "nameRu": "Расколовшийся дом",
+  "path": "Destruction",
+  "rarity": 3
+ },
+ {
+  "name": "Sneering",
+  "nameRu": "Насмешка",
+  "path": "Elation",
+  "rarity": 3
+ },
+ {
+  "name": "Void",
+  "nameRu": "Пустота",
+  "path": "Nihility",
+  "rarity": 3
+ }
+]

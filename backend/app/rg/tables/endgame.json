@@ -1,0 +1,8 @@
+[
+  { "id": "moc", "name": "Memory of Chaos", "metric": "Cycles", "max": 100, "teams": 2, "starward": true },
+  { "id": "pf", "name": "Pure Fiction", "metric": "Score", "max": 200000, "teams": 2, "starward": true },
+  { "id": "as", "name": "Apocalyptic Shadow", "metric": "Score", "max": 20000, "teams": 2, "starward": true },
+  { "id": "aa_king", "name": "Anomaly Arbitration: King", "metric": "Cycles", "max": 100, "teams": 1 },
+  { "id": "aa_zug", "name": "Anomaly Arbitration: Zugzwang", "metric": "AV", "max": 500, "teams": 1 },
+  { "id": "aa_pawns", "name": "Anomaly Arbitration: Pawns", "metric": "Cycles", "max": 100, "teams": 3 }
+]

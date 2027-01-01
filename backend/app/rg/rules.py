@@ -11,7 +11,7 @@ MAX_ABOUT = 300
 MAX_AVATAR = 300_000
 MAX_RELICS = 600
 
-DATA = Path(__file__).parent / "data"
+DATA = Path(__file__).parent / "tables"  # not "data": .gitignore skips that
 
 
 def _load(name):

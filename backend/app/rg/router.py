@@ -22,7 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
 from app.core.config import settings
-from app.core.db import get_session
+from app.core.db import async_session_factory, get_session
 from app.rg import rules
 from app.rg.models import RgClaim, RgResult, RgSession, RgUser
 
@@ -129,6 +129,14 @@ def is_staff(user):
     return bool(user) and any(r != "vip" for r in roles_of(user))
 
 
+def admin_uids():
+    return [s.strip() for s in settings.admin_uids.split(",") if s.strip()]
+
+
+def add_roles(user, roles):
+    user.roles = sorted(set(user.roles or []) | set(roles))
+
+
 def new_user(user_id):
     return RgUser(id=user_id, since=now_iso(), roles=[], codes={}, profile={}, locks=[], titles={}, relics=[])
 
@@ -201,6 +209,7 @@ async def attach(db, user, uid, nickname):
             for field in ("profile", "locks", "titles", "relics"):
                 if not getattr(user, field):
                     setattr(user, field, getattr(other, field))
+            add_roles(user, other.roles or [])
             await db.execute(update(RgResult).where(RgResult.user_id == other.id).values(user_id=user.id))
             await db.execute(delete(RgSession).where(RgSession.user_id == other.id))
             await db.delete(other)
@@ -208,7 +217,19 @@ async def attach(db, user, uid, nickname):
             forget_game_data(other)
         await db.flush()  # the UID is unique: free it before it is given away
     user.uid, user.nickname = uid, nickname
+    # Only whoever can edit the in-game signature gets here, so the UID proves who it is.
+    if uid in admin_uids():
+        add_roles(user, ["admin"])
     db.add(user)
+
+
+async def grant_admins():
+    """Accounts that proved such a UID before it was listed get the role on startup."""
+    async with async_session_factory() as db:
+        users = (await db.execute(select(RgUser).where(RgUser.uid.in_(admin_uids())))).scalars().all()
+        for user in users:
+            add_roles(user, ["admin"])
+        await db.commit()
 
 
 # ---------- the game ----------

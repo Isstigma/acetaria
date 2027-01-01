@@ -12,7 +12,7 @@ from app.routers.costs import router as costs_router
 from app.routers.submissions import router as submissions_router
 from app.routers.blacklist import router as blacklist_router
 from app.seed import ensure_seeded
-from app.rg.router import router as rategun_router  # also registers the rg_ tables
+from app.rg.router import grant_admins, router as rategun_router  # also registers the rg_ tables
 from app.rg.cors import RateGunCors
 from app.core.models import *
 from app.core.db import init_models
@@ -51,5 +51,6 @@ async def healthz():
 @app.on_event("startup")
 async def startup_seed():
     await init_models()
+    await grant_admins()
     if settings.acetaria_auto_seed == 1:
         await ensure_seeded()

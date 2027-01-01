@@ -12,6 +12,8 @@ from app.routers.costs import router as costs_router
 from app.routers.submissions import router as submissions_router
 from app.routers.blacklist import router as blacklist_router
 from app.seed import ensure_seeded
+from app.rg.router import router as rategun_router  # also registers the rg_ tables
+from app.rg.cors import RateGunCors
 from app.core.models import *
 from app.core.db import init_models
 
@@ -24,6 +26,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Added after CORSMiddleware, so it answers first for its own routes.
+app.add_middleware(RateGunCors, prefix=f"{settings.api_prefix}/rg/", origin=settings.site_url.rstrip("/"))
+app.include_router(rategun_router, prefix=settings.api_prefix)
 
 app.include_router(games_router, prefix=settings.api_prefix)
 app.include_router(runs_router, prefix=settings.api_prefix)

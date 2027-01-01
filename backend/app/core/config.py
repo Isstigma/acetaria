@@ -10,6 +10,17 @@ class Settings(BaseSettings):
     api_prefix: str = "/api/v1"
     acetaria_auto_seed: int = 0
 
+    # RateGun accounts (app/rg). The Discord values come from .env on the server.
+    discord_client_id: str = ""
+    discord_client_secret: str = ""
+    discord_owner_ids: str = ""  # comma separated Discord user ids
+    discord_admin_ids: str = ""
+    discord_mod_ids: str = ""
+    discord_vip_ids: str = ""
+    site_url: str = "https://acetaria.fyi"  # where the site is served from
+    api_url: str = "https://api.acetaria.fyi"  # where this API is reached
+    enka_courier: str = "https://enka.kenze.workers.dev"
+
     @property
     def cors_origins_list(self) -> List[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

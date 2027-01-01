@@ -388,20 +388,29 @@ async def claimant(request, db):
 
 async def uid_request(request, db):
     same_site(request)
-    uid = str((await read_body(request)).get("uid") or "")
+    body = await read_body(request)
+    uid = str(body.get("uid") or "")
     if not re.fullmatch(r"\d{9}", uid, re.A):
         raise Refused(400, "A UID is 9 digits.")
     user, holder, key = await claimant(request, db)
     if user and user.uid and user.uid != uid:
         raise Refused(409, "Only one UID per account. Unlink the current one first.")
-    return uid, user, holder, key
+    return uid, user, holder, key, body.get("fresh") is True
+
+
+def new_code():
+    # Digits only: the game's word filter refused some codes made of random letters.
+    return f"RG-{100 + secrets.randbelow(900)}-{100 + secrets.randbelow(900)}"
 
 
 @router.post("/uids/code")
 @guarded
 async def uid_code(request, db):
-    uid, user, holder, key = await uid_request(request, db)
-    code = (holder.codes or {}).get(uid) or f"ACE-{secrets.token_hex(3).upper()}"
+    uid, user, holder, key, fresh = await uid_request(request, db)
+    code = (holder.codes or {}).get(uid)
+    # Codes of the old letter form are replaced; "fresh" asks for another one.
+    if fresh or not (code or "").startswith("RG-"):
+        code = new_code()
     holder.codes = {**(holder.codes or {}), uid: code}
     await db.commit()
     response = reply({"code": code, "verified": bool(user) and user.uid == uid})
@@ -413,7 +422,7 @@ async def uid_code(request, db):
 @router.post("/uids/verify")
 @guarded
 async def uid_verify(request, db):
-    uid, user, holder, key = await uid_request(request, db)
+    uid, user, holder, key, _ = await uid_request(request, db)
     code = (holder.codes or {}).get(uid)
     player = await player_of(uid) if code else None
     if not code or not player or code not in player["signature"].upper():

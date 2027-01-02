@@ -412,14 +412,12 @@ async def save_categories(request, db):
     if not can_edit(user):
         raise Refused(403, "Reviewers only.")
     body = await read_body(request, 3_000_000)
-    data, version = body.get("data"), body.get("version")
+    data = body.get("data")
     if not isinstance(data, list) or len(data) > 2000 or not all(
             isinstance(c, dict) and isinstance(c.get("id"), str) and isinstance(c.get("charId"), str) for c in data):
         raise Refused(400, "The category list is malformed.")
     row = await db.get(RgDoc, "categories", with_for_update=True)
-    # Somebody else saved in between: theirs must not be overwritten unseen.
-    if version != (row.version if row else 0):
-        raise Refused(409, "The categories were changed by someone else. Reload the page and make your change again.")
+    # The last save wins.
     row = row or RgDoc(key="categories", version=0)
     row.data, row.version, row.at, row.by = data, row.version + 1, now_iso(), user.id
     db.add(row)

@@ -41,7 +41,7 @@ class RgDoc(SQLModel, table=True):
 
     key: str = Field(primary_key=True)
     data: list = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
-    version: int = 0  # grows with every save, so nobody overwrites a change unseen
+    version: int = 0  # grows with every save
     at: str = ""
     by: str = ""
 

@@ -24,7 +24,7 @@ from sqlmodel import select
 from app.core.config import settings
 from app.core.db import async_session_factory, get_session
 from app.rg import rules
-from app.rg.models import RgClaim, RgResult, RgSession, RgUser
+from app.rg.models import RgBlock, RgBuild, RgClaim, RgPlayer, RgResult, RgSession, RgUser
 
 log = logging.getLogger("rategun")
 router = APIRouter(prefix="/rg", tags=["rategun"])
@@ -33,7 +33,8 @@ SESSION_DAYS = 30
 CLAIM_HOURS = 24
 MAX_PENDING = 10
 IMAGES = "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/"
-ROLES = ["owner", "admin", "mod", "vip"]
+# Highest first. Mods only block; reviewers edit builds and categories and check results.
+ROLES = ["owner", "admin", "mod", "reviewer", "vip"]
 BASE = "/rategun/"
 
 
@@ -119,18 +120,44 @@ def env_ids(role):
     return [s.strip() for s in getattr(settings, f"discord_{role}_ids").split(",") if s.strip()]
 
 
-def roles_of(user):
+def uid_list(text):
+    return [s.strip() for s in text.split(",") if s.strip()]
+
+
+def fixed_role(user_id, uid):
+    """The role named in the server settings, which the panel cannot take away."""
+    # A verified game UID proves who it is, so a role can be tied to it.
+    by_uid = {"owner": uid_list(settings.owner_uids), "admin": uid_list(settings.admin_uids)}
+    return next((r for r in ROLES if user_id in env_ids(r) or (uid and uid in by_uid.get(r, []))), None)
+
+
+def role_of(user):
     """The highest role only; an ordinary player has none."""
-    role = next((r for r in ROLES if user.id in env_ids(r) or r in (user.roles or [])), None)
+    if not user:
+        return None
+    fixed = fixed_role(user.id, user.uid)
+    return next((r for r in ROLES if r == fixed or r in (user.roles or [])), None)
+
+
+def roles_of(user):
+    role = role_of(user)
     return [role] if role else []
 
 
-def is_staff(user):
-    return bool(user) and any(r != "vip" for r in roles_of(user))
+def rank(role):
+    return len(ROLES) - ROLES.index(role) if role else 0
 
 
-def admin_uids():
-    return [s.strip() for s in settings.admin_uids.split(",") if s.strip()]
+def is_admin(user):
+    return rank(role_of(user)) >= rank("admin")
+
+
+def can_edit(user):
+    return is_admin(user) or role_of(user) == "reviewer"
+
+
+def can_block(user):
+    return rank(role_of(user)) >= rank("mod")
 
 
 def add_roles(user, roles):
@@ -175,7 +202,21 @@ async def session_user(request: Request, db: AsyncSession, lock=False):
     if not session or session.expires <= time.time():
         return None
     # A lock on the row keeps two clicks at once from overwriting each other.
-    return await db.get(RgUser, session.user_id, with_for_update=lock or None)
+    user = await db.get(RgUser, session.user_id, with_for_update=lock or None)
+    return None if user and await is_blocked(db, user) else user  # a blocked account is a visitor
+
+
+async def is_blocked(db, user):
+    keys = [f"user/{user.id}"] + ([f"uid/{user.uid}"] if user.uid else [])
+    return bool((await db.execute(select(RgBlock.key).where(RgBlock.key.in_(keys)))).first())
+
+
+async def hidden_uids(db):
+    """UIDs that are blocked themselves or belong to a blocked account."""
+    keys = (await db.execute(select(RgBlock.key))).scalars().all()
+    ids = [key[5:] for key in keys if key.startswith("user/")]
+    owned = (await db.execute(select(RgUser.uid).where(RgUser.id.in_(ids), RgUser.uid.is_not(None)))).scalars().all()
+    return {key[4:] for key in keys if key.startswith("uid/")} | set(owned)
 
 
 async def signed_in(request, db, lock=False):
@@ -217,19 +258,7 @@ async def attach(db, user, uid, nickname):
             forget_game_data(other)
         await db.flush()  # the UID is unique: free it before it is given away
     user.uid, user.nickname = uid, nickname
-    # Only whoever can edit the in-game signature gets here, so the UID proves who it is.
-    if uid in admin_uids():
-        add_roles(user, ["admin"])
     db.add(user)
-
-
-async def grant_admins():
-    """Accounts that proved such a UID before it was listed get the role on startup."""
-    async with async_session_factory() as db:
-        users = (await db.execute(select(RgUser).where(RgUser.uid.in_(admin_uids())))).scalars().all()
-        for user in users:
-            add_roles(user, ["admin"])
-        await db.commit()
 
 
 # ---------- the game ----------
@@ -269,8 +298,35 @@ async def game_avatar(head_icon):
         return None
 
 
+def whole(value):
+    return value if type(value) is int and 0 <= value < 2**31 else None
+
+
+async def remember_showcase(db, uid, info):
+    """Keeps what the game reports: a character that left the showcase stays as it was last seen."""
+    record = info.get("recordInfo") or {}
+    player = await db.get(RgPlayer, uid, with_for_update=True) or RgPlayer(uid=uid)
+    player.nickname = str(info.get("nickname") or "")[:40]
+    player.level = whole(info.get("level"))
+    player.head_icon = whole(info.get("headIcon"))
+    player.achievements = whole(record.get("achievementCount"))
+    player.character_count = whole(record.get("avatarCount"))
+    player.updated_at = now_iso()
+    db.add(player)
+    seen = set()
+    for build in info.get("avatarDetailList") or []:
+        avatar_id = whole(build.get("avatarId"))
+        if avatar_id is None or avatar_id in seen:  # a support character can be listed twice
+            continue
+        seen.add(avatar_id)
+        row = await db.get(RgBuild, (uid, avatar_id)) or RgBuild(uid=uid, avatar_id=avatar_id)
+        row.build = build
+        db.add(row)
+    await db.commit()
+
+
 @router.get("/enka/uid/{uid}")
-async def enka(uid: str):
+async def enka(uid: str, db: AsyncSession = Depends(get_session)):
     """The showcase for the site: the courier only lets its own site call it from a browser."""
     if not re.fullmatch(r"\d{9}", uid, re.A):
         return reply({"detail": "A UID is 9 digits."}, 400)
@@ -279,7 +335,50 @@ async def enka(uid: str):
             res = await client.get(f"{settings.enka_courier}/uid/{uid}")
     except httpx.HTTPError:
         return reply({"detail": "The game data service is not answering."}, 502)
+    if res.status_code == 200:
+        try:
+            body = res.json()
+            # Only the game's own answer goes on the leaderboards.
+            if body.get("source") == "Enka":
+                await remember_showcase(db, uid, body["data"]["detailInfo"])
+        except Exception:  # the visitor still gets the showcase if saving it failed
+            log.exception("could not save a showcase")
+            await db.rollback()
     return Response(res.content, status_code=res.status_code, media_type="application/json")
+
+
+# ---------- leaderboards ----------
+
+@router.get("/showcases")
+@guarded
+async def showcases(request, db):
+    hidden = await hidden_uids(db)
+    rows = [p for p in (await db.execute(select(RgPlayer))).scalars().all() if p.uid not in hidden]
+    return reply([{"uid": p.uid, "nickname": p.nickname, "level": p.level, "headIcon": p.head_icon,
+                   "achievements": p.achievements, "characterCount": p.character_count,
+                   "updatedAt": p.updated_at} for p in rows])
+
+
+@router.get("/boards/{avatar_id}")
+@guarded
+async def board(request, db):
+    """Every known build of one character: showcased and locked. The site ranks them."""
+    text = request.path_params["avatar_id"]
+    if not re.fullmatch(r"\d{4}", text, re.A):
+        raise Refused(404, "Not found")
+    found = {}
+    shown = await db.execute(select(RgBuild.uid, RgPlayer.nickname, RgBuild.build)
+                             .join(RgPlayer, RgPlayer.uid == RgBuild.uid)
+                             .where(RgBuild.avatar_id == int(text)))
+    for uid, nickname, build in shown.all():
+        found[uid] = {"uid": uid, "nickname": nickname, "builds": [build]}
+    locked = await db.execute(select(RgUser.uid, RgUser.nickname, RgUser.locks).where(RgUser.uid.is_not(None)))
+    for uid, nickname, locks in locked.all():
+        builds = [lock["build"] for lock in locks or [] if lock["charId"] == text]
+        if builds:
+            found.setdefault(uid, {"uid": uid, "nickname": nickname, "builds": []})["builds"] += builds
+    hidden = await hidden_uids(db)
+    return reply([player for uid, player in found.items() if uid not in hidden])
 
 
 # ---------- sign-in ----------
@@ -334,6 +433,10 @@ async def discord_callback(request: Request, db: AsyncSession = Depends(get_sess
         user.display_name = me.get("global_name") or me["username"]
         user.avatar_url = (f"https://cdn.discordapp.com/avatars/{me['id']}/{me['avatar']}.png?size=128"
                            if me.get("avatar") else None)
+        if await is_blocked(db, user):
+            response = to_site("login/blocked")
+            set_cookie(response, "rg_state", "", 0)
+            return response
         # Roles named in .env are written to the database too.
         user.roles = sorted(set(user.roles or []) | {r for r in ROLES if user.id in env_ids(r)})
         db.add(user)
@@ -423,6 +526,8 @@ async def uid_code(request, db):
 @guarded
 async def uid_verify(request, db):
     uid, user, holder, key, _ = await uid_request(request, db)
+    if uid in await hidden_uids(db):
+        raise Refused(403, "This UID is blocked.")
     code = (holder.codes or {}).get(uid)
     player = await player_of(uid) if code else None
     if not code or not player or code not in player["signature"].upper():
@@ -465,14 +570,18 @@ async def uid_unlink(request, db):
 @router.get("/players")
 @guarded
 async def players(request, db):
+    hidden = await hidden_uids(db)
     users = (await db.execute(select(RgUser).where(RgUser.uid.is_not(None)))).scalars().all()
+    users = [u for u in users if u.uid not in hidden]
     return reply([{**identity(u), "uid": u.uid, "nickname": u.nickname} for u in users])
 
 
 @router.get("/relics")
 @guarded
 async def all_relics(request, db):
+    hidden = await hidden_uids(db)
     users = (await db.execute(select(RgUser).where(RgUser.uid.is_not(None)))).scalars().all()
+    users = [u for u in users if u.uid not in hidden]
     return reply([{"uid": u.uid, "name": u.display_name, "relic": r} for u in users for r in (u.relics or [])])
 
 
@@ -480,7 +589,7 @@ async def all_relics(request, db):
 async def profile_of(uid: str, request: Request, db: AsyncSession = Depends(get_session)):
     if not re.fullmatch(r"\d{9}", uid, re.A):
         return reply({"detail": "Not found"}, 404)
-    owner = await owner_of(db, uid)
+    owner = None if uid in await hidden_uids(db) else await owner_of(db, uid)
     viewer = await session_user(request, db)
     return reply({
         "userId": None, "uid": uid, "verified": bool(owner),
@@ -489,6 +598,7 @@ async def profile_of(uid: str, request: Request, db: AsyncSession = Depends(get_
         "owner": card(owner) if owner else None,
         "builds": (owner.locks or []) if owner else [],
         "titles": (owner.titles or {}) if owner else {},
+        "shownBoards": (owner.profile or {}).get("boards", {}) if owner else {},
         "relics": (owner.relics or []) if owner else [],
         "isOwn": bool(owner) and bool(viewer) and viewer.id == owner.id,
     })
@@ -503,9 +613,31 @@ async def save_profile(request, db):
     if problem:
         raise Refused(400, problem)
     user = await signed_in(request, db, lock=True)
-    user.profile = profile
+    user.profile = {**profile, "boards": (user.profile or {}).get("boards", {})}
     await db.commit()
     return reply(public_user(user))
+
+
+@router.put("/shown-board")
+@guarded
+async def show_board(request, db):
+    """Which sub-category's place and score a build is shown with."""
+    same_site(request)
+    user = await signed_in(request, db, lock=True)
+    body = await read_body(request)
+    key = str(body.get("key") or "")
+    if not any(lock["id"] == key for lock in user.locks or []) and not re.fullmatch(r"live:\d{4}", key, re.A):
+        raise Refused(404, "No such build.")
+    category = str(body.get("categoryId") or "")
+    if category and not re.fullmatch(r"[a-z0-9-]{1,80}", category, re.A | re.I):
+        raise Refused(400, "No such leaderboard.")
+    boards = {k: v for k, v in (user.profile or {}).get("boards", {}).items() if k != key}
+    if category:
+        boards[key] = category
+    # Kept in the profile column: a new column would need a manual ALTER on the live database.
+    user.profile = {**(user.profile or {}), "boards": boards}
+    await db.commit()
+    return reply({"shownBoards": boards})
 
 
 # ---------- locked builds, build names, relics ----------
@@ -607,7 +739,8 @@ async def results_where(db, *conditions, oldest_first=False):
 async def approved_results(request, db):
     uid = request.query_params.get("uid")
     conditions = [RgResult.status == "approved"] + ([RgResult.uid == uid] if uid else [])
-    return reply([result_json(r, public=True) for r in await results_where(db, *conditions)])
+    hidden = await hidden_uids(db)
+    return reply([result_json(r, public=True) for r in await results_where(db, *conditions) if r.uid not in hidden])
 
 
 @router.get("/results/mine")
@@ -621,8 +754,8 @@ async def my_results(request, db):
 @guarded
 async def queue(request, db):
     user = await signed_in(request, db)
-    if not is_staff(user):
-        raise Refused(403, "Moderators only.")
+    if not can_edit(user):
+        raise Refused(403, "Reviewers only.")
     return reply([result_json(r) for r in await results_where(db, RgResult.status == "pending", oldest_first=True)])
 
 
@@ -668,8 +801,8 @@ async def submit_result(request, db):
 async def review_result(request, db):
     same_site(request)
     user = await signed_in(request, db)
-    if not is_staff(user):
-        raise Refused(403, "Moderators only.")
+    if not can_edit(user):
+        raise Refused(403, "Reviewers only.")
     result = await db.get(RgResult, request.path_params["result_id"])
     if not result:
         raise Refused(404, "Result not found.")
@@ -690,8 +823,124 @@ async def delete_result(request, db):
     result = await db.get(RgResult, request.path_params["result_id"])
     if not result:
         raise Refused(404, "Result not found.")
-    if result.user_id != user.id and not is_staff(user):
+    if result.user_id != user.id and not can_edit(user):
         raise Refused(403, "No access.")
     await db.delete(result)
     await db.commit()
     return reply(status=204)
+
+
+# ---------- roles and blocking ----------
+
+async def account_list(db, actor):
+    """What the panel shows of an account, and no more."""
+    users = (await db.execute(select(RgUser).order_by(RgUser.since))).scalars().all()
+    return [{"id": u.id, "method": "uid" if u.id.startswith("uid:") else "discord", "nickname": u.display_name,
+             "uid": u.uid, "role": role_of(u) or "", "editable": may_edit_role(actor, u)} for u in users]
+
+
+def may_edit_role(actor, target):
+    if target.id == actor.id or fixed_role(target.id, target.uid):
+        return False
+    return role_of(actor) == "owner" or role_of(target) != "owner"
+
+
+async def admin_user(request, db):
+    user = await signed_in(request, db)
+    if not is_admin(user):
+        raise Refused(403, "Owners and admins only.")
+    return user
+
+
+@router.get("/admin/accounts")
+@guarded
+async def admin_accounts(request, db):
+    return reply(await account_list(db, await admin_user(request, db)))
+
+
+@router.put("/admin/role")
+@guarded
+async def set_role(request, db):
+    same_site(request)
+    actor = await admin_user(request, db)
+    body = await read_body(request)
+    role = str(body.get("role") or "")
+    target = await db.get(RgUser, str(body.get("id") or ""), with_for_update=True)
+    if not target:
+        raise Refused(404, "No such account.")
+    if role and role not in ROLES:
+        raise Refused(400, "No such role.")
+    if not may_edit_role(actor, target) or (role == "owner" and role_of(actor) != "owner"):
+        raise Refused(403, "You cannot change this role.")
+    target.roles = [role] if role else []
+    await db.commit()
+    return reply(await account_list(db, actor))
+
+
+async def moderator(request, db):
+    user = await signed_in(request, db)
+    if not can_block(user):
+        raise Refused(403, "Moderators only.")
+    return user
+
+
+async def block_list(db):
+    rows = (await db.execute(select(RgBlock).order_by(RgBlock.at))).scalars().all()
+    out = []
+    for row in rows:
+        kind, value = row.key.split("/", 1)
+        account = await (db.get(RgUser, value) if kind == "user" else owner_of(db, value))
+        out.append({"kind": kind, "value": value, "at": row.at,
+                    "nickname": account.display_name if account else ""})
+    return out
+
+
+async def block_keys(db, actor, text):
+    """A UID or an account id -> everything the block covers, or a refusal."""
+    target = text.strip()
+    is_uid = bool(re.fullmatch(r"\d{9}", target, re.A))
+    user = await (owner_of(db, target) if is_uid else db.get(RgUser, target))
+    uid = target if is_uid else (user.uid if user else None)
+    if not is_uid and not user and not await db.get(RgBlock, f"user/{target}"):
+        raise Refused(404, "No such account or UID.")
+    theirs = max(rank(role_of(user)), rank(fixed_role(user.id if user else "", uid)))
+    mine = role_of(actor)
+    if (user and user.id == actor.id) or (uid and uid == actor.uid):
+        raise Refused(403, "You cannot block yourself.")
+    if mine != "owner" and (theirs >= rank("owner") or (mine == "mod" and theirs >= rank("mod"))):
+        raise Refused(403, "You cannot block this account.")
+    user_id = user.id if user else (None if is_uid else target)
+    return ([f"uid/{uid}"] if uid else []) + ([f"user/{user_id}"] if user_id else [])
+
+
+@router.get("/blocks")
+@guarded
+async def blocks(request, db):
+    await moderator(request, db)
+    return reply(await block_list(db))
+
+
+async def change_blocks(request, db, blocked):
+    same_site(request)
+    actor = await moderator(request, db)
+    keys = await block_keys(db, actor, str((await read_body(request)).get("target") or ""))
+    for key in keys:
+        row = await db.get(RgBlock, key)
+        if blocked and not row:
+            db.add(RgBlock(key=key, at=now_iso(), by=actor.id))
+        elif not blocked and row:
+            await db.delete(row)
+    await db.commit()
+    return reply(await block_list(db))
+
+
+@router.put("/blocks")
+@guarded
+async def block(request, db):
+    return await change_blocks(request, db, True)
+
+
+@router.delete("/blocks")
+@guarded
+async def unblock(request, db):
+    return await change_blocks(request, db, False)

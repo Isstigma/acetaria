@@ -16,8 +16,10 @@ class Settings(BaseSettings):
     discord_owner_ids: str = ""  # comma separated Discord user ids
     discord_admin_ids: str = ""
     discord_mod_ids: str = ""
+    discord_reviewer_ids: str = ""
     discord_vip_ids: str = ""
-    admin_uids: str = "713491522"  # game UIDs whose verified account is made an admin
+    owner_uids: str = "713491522"  # game UIDs whose verified account is an owner
+    admin_uids: str = ""  # the same for admins
     site_url: str = "https://acetaria.fyi"  # where the site is served from
     api_url: str = "https://api.acetaria.fyi"  # where this API is reached
     enka_courier: str = "https://enka.kenze.workers.dev"

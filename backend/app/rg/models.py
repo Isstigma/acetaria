@@ -24,6 +24,16 @@ class RgUser(SQLModel, table=True):
     relics: list = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
 
 
+class RgBlock(SQLModel, table=True):
+    """A blocked UID ("uid/<uid>") or account ("user/<id>")."""
+
+    __tablename__ = "rg_block"
+
+    key: str = Field(primary_key=True)
+    at: str = ""
+    by: str = ""
+
+
 class RgSession(SQLModel, table=True):
     __tablename__ = "rg_session"
 
@@ -40,6 +50,30 @@ class RgClaim(SQLModel, table=True):
     hash: str = Field(primary_key=True)
     codes: dict = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
     expires: float
+
+
+class RgPlayer(SQLModel, table=True):
+    """Anyone whose UID was opened on the site, as the game last reported them."""
+
+    __tablename__ = "rg_player"
+
+    uid: str = Field(primary_key=True)
+    nickname: str = ""
+    level: int | None = None
+    head_icon: int | None = None
+    achievements: int | None = None
+    character_count: int | None = None
+    updated_at: str = ""
+
+
+class RgBuild(SQLModel, table=True):
+    """A player's latest showcased build of one character; leaderboards are made of these."""
+
+    __tablename__ = "rg_build"
+
+    uid: str = Field(primary_key=True)
+    avatar_id: int = Field(primary_key=True, index=True)
+    build: dict = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
 
 
 class RgResult(SQLModel, table=True):

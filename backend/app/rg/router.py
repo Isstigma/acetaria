@@ -127,8 +127,6 @@ def uid_list(text):
 def fixed_role(user_id, uid):
     """The role named in the server settings, which the panel cannot take away."""
     # A verified game UID proves who it is, so a role can be tied to it.
-    if uid and uid in uid_list(settings.reviewer_uids):
-        return "reviewer"
     by_uid = {"owner": uid_list(settings.owner_uids), "admin": uid_list(settings.admin_uids)}
     return next((r for r in ROLES if user_id in env_ids(r) or (uid and uid in by_uid.get(r, []))), None)
 
@@ -138,8 +136,6 @@ def role_of(user):
     if not user:
         return None
     fixed = fixed_role(user.id, user.uid)
-    if user.uid and user.uid in uid_list(settings.reviewer_uids):
-        return fixed  # roles saved on the account do not raise it
     return next((r for r in ROLES if r == fixed or r in (user.roles or [])), None)
 
 

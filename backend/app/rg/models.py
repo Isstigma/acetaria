@@ -34,6 +34,18 @@ class RgBlock(SQLModel, table=True):
     by: str = ""
 
 
+class RgDoc(SQLModel, table=True):
+    """Something the site's editors save as a whole: the sub-categories."""
+
+    __tablename__ = "rg_doc"
+
+    key: str = Field(primary_key=True)
+    data: list = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
+    version: int = 0  # grows with every save, so nobody overwrites a change unseen
+    at: str = ""
+    by: str = ""
+
+
 class RgSession(SQLModel, table=True):
     __tablename__ = "rg_session"
 

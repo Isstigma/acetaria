@@ -24,7 +24,7 @@ from sqlmodel import select
 from app.core.config import settings
 from app.core.db import async_session_factory, get_session
 from app.rg import rules
-from app.rg.models import RgBlock, RgBuild, RgClaim, RgPlayer, RgResult, RgSession, RgUser
+from app.rg.models import RgBlock, RgBuild, RgClaim, RgDoc, RgPlayer, RgResult, RgSession, RgUser
 
 log = logging.getLogger("rategun")
 router = APIRouter(prefix="/rg", tags=["rategun"])
@@ -379,6 +379,39 @@ async def board(request, db):
             found.setdefault(uid, {"uid": uid, "nickname": nickname, "builds": []})["builds"] += builds
     hidden = await hidden_uids(db)
     return reply([player for uid, player in found.items() if uid not in hidden])
+
+
+# ---------- sub-categories ----------
+
+@router.get("/categories")
+@guarded
+async def categories(request, db):
+    """The sub-categories saved on the site; version 0 until somebody saves."""
+    row = await db.get(RgDoc, "categories")
+    return reply({"version": row.version if row else 0, "data": row.data if row else None})
+
+
+@router.put("/categories")
+@guarded
+async def save_categories(request, db):
+    same_site(request)
+    user = await signed_in(request, db)
+    if not can_edit(user):
+        raise Refused(403, "Reviewers only.")
+    body = await read_body(request, 3_000_000)
+    data, version = body.get("data"), body.get("version")
+    if not isinstance(data, list) or len(data) > 2000 or not all(
+            isinstance(c, dict) and isinstance(c.get("id"), str) and isinstance(c.get("charId"), str) for c in data):
+        raise Refused(400, "The category list is malformed.")
+    row = await db.get(RgDoc, "categories", with_for_update=True)
+    # Somebody else saved in between: theirs must not be overwritten unseen.
+    if version != (row.version if row else 0):
+        raise Refused(409, "The categories were changed by someone else. Reload the page and make your change again.")
+    row = row or RgDoc(key="categories", version=0)
+    row.data, row.version, row.at, row.by = data, row.version + 1, now_iso(), user.id
+    db.add(row)
+    await db.commit()
+    return reply({"version": row.version})
 
 
 # ---------- sign-in ----------

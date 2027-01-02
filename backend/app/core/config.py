@@ -20,7 +20,8 @@ class Settings(BaseSettings):
     discord_vip_ids: str = ""
     owner_uids: str = ""  # game UIDs whose verified account is an owner
     admin_uids: str = ""  # the same for admins
-    reviewer_uids: str = "713491522"  # the same for reviewers
+    # Held at reviewer whatever else grants them, to see the site as a reviewer does.
+    reviewer_uids: str = "713491522"
     site_url: str = "https://acetaria.fyi"  # where the site is served from
     api_url: str = "https://api.acetaria.fyi"  # where this API is reached
     enka_courier: str = "https://enka.kenze.workers.dev"

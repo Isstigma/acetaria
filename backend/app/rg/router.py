@@ -279,6 +279,8 @@ async def player_of(uid):
         "signature": str(info.get("signature") or ""),
         "headIcon": info.get("headIcon"),
         "builds": (data.get("detailInfo") or {}).get("avatarDetailList") or [],
+        # Only the game's own answer goes on the leaderboards.
+        "detail": data.get("detailInfo") if body.get("source") == "Enka" else None,
     }
 
 
@@ -323,6 +325,17 @@ async def remember_showcase(db, uid, info):
         row.build = build
         db.add(row)
     await db.commit()
+
+
+async def keep_showcase(uid, detail):
+    """Saves a freshly verified UID's showcase; in its own session, so a failure leaves the sign-in alone."""
+    if not detail:
+        return
+    try:
+        async with async_session_factory() as db:
+            await remember_showcase(db, uid, detail)
+    except Exception:
+        log.exception("could not save a showcase")
 
 
 @router.get("/enka/uid/{uid}")
@@ -568,6 +581,7 @@ async def uid_verify(request, db):
     if user:
         await attach(db, user, uid, player["nickname"])
         await db.commit()
+        await keep_showcase(uid, player.get("detail"))
         return reply(public_user(user))
 
     owner = await owner_of(db, uid)
@@ -583,6 +597,7 @@ async def uid_verify(request, db):
     await start_session(db, response, owner.id)
     set_cookie(response, "rg_claim", "", 0)
     await db.commit()
+    await keep_showcase(uid, player.get("detail"))
     return response
 
 
